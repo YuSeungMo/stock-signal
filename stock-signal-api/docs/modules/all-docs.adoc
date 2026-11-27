@@ -1,0 +1,11 @@
+== StockSignalApiApplication
+plantuml::components.puml[,,format=svg]
+
+== Domain
+plantuml::module-domain.puml[,,format=svg]
+include::module-domain.adoc[]
+
+== Global
+plantuml::module-global.puml[,,format=svg]
+include::module-global.adoc[]
+

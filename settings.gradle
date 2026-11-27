@@ -1,0 +1,10 @@
+pluginManagement {
+    plugins {
+        id "org.jetbrains.kotlin.plugin.lombok" version '2.2.21'
+    }
+}
+rootProject.name = 'stock-signal'
+include('stock-signal-domain')
+include('stock-signal-batch')
+include('stock-signal-consumer')
+include('stock-signal-api')

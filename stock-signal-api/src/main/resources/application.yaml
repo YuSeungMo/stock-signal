@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: stock-signal-api
+  profiles:
+    active: local
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: ${SWAGGER_ENABLED:true}
+    operations-sorter: method
+    tags-sorter: alpha
+  default-produces-media-type: application/json

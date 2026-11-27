@@ -1,0 +1,39 @@
+spring:
+  config:
+    import: optional:file:.env.dev[.properties]
+  main:
+    web-application-type: none
+  flyway:
+    enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  datasource:
+    url: jdbc:postgresql://${db.url}/${db.database}?channel_binding=require&?reWriteBatchedInserts=true
+    username: ${db.username}
+    password: ${db.password}
+    driver-class-name: org.postgresql.Driver
+  kafka:
+    bootstrap-servers: ${kafka.servers:localhost:19092}
+    consumer:
+      group-id: send-telegram
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        spring.json.trusted.packages: "com.smyu.stocksignalconsumer.*"
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: com.smyu.stocksignalconsumer.notification.dto.TelegramMessage
+
+telegram:
+  url: https://api.telegram.org
+  token: ${telegram.bot.token}
+  chat-id: ${telegram.chat.id}
+
+logging:
+  file:
+    path: /consumer_data
+  level:
+    root: INFO
+    org.hibernate.type.descriptor.sql.BasicBinder: trace

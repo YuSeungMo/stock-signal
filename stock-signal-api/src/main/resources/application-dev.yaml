@@ -1,0 +1,39 @@
+spring:
+  config:
+    import: optional:file:.env.dev[.properties]
+  datasource:
+    url: jdbc:postgresql://${db.url}/${db.database}?channel_binding=require&?reWriteBatchedInserts=true
+    username: ${db.username}
+    password: ${db.password}
+    driver-class-name: org.postgresql.Driver
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+  jpa:
+    properties:
+      hibernate:
+        use_sql_comments: true
+        format_sql: true
+        show_sql: false
+    hibernate:
+      ddl-auto: validate
+    generate-ddl: false
+    open-in-view: false
+  data:
+    redis:
+      host: ${redis.host:localhost}
+      port: ${redis.port:16379}
+      password: ${redis.password}
+      timeout: 3s
+  cache:
+    type: redis
+  security:
+    user:
+      password: di@#kdfs@12
+
+logging:
+  file:
+    path: /api_data
+  level:
+    root: INFO
+    org.hibernate.type.descriptor.sql.BasicBinder: trace

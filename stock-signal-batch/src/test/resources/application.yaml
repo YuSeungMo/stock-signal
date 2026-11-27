@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: stock-signal-batch
+  profiles:
+    active: local
